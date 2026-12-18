@@ -1,0 +1,12 @@
+# entorno y caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# datos del reto: se descargan con scoring_client.get_data()
+data/
+
+# salidas pesadas (los resultados finales se agregan a mano)
+out/*.npz
+out/cache/
