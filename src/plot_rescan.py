@@ -19,8 +19,12 @@ def main():
     with open(os.path.join(OUT_DIR, "rescan.json")) as f:
         r = json.load(f)
     names = [n for n in TITLES if n in r]
-    fig, axes = plt.subplots(1, len(names), figsize=(3.4 * len(names), 3.2), squeeze=False)
-    for ax, ds in zip(axes[0], names):
+    ncols = 3
+    nrows = -(-len(names) // ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(11, 3.6 * nrows), squeeze=False)
+    for ax in axes.ravel()[len(names):]:
+        ax.axis("off")
+    for ax, ds in zip(axes.ravel(), names):
         for strat, label in LABELS.items():
             xs = sorted(float(b) for b in r[ds][strat])
             ys = [r[ds][strat][str(b)] for b in xs]
@@ -28,7 +32,8 @@ def main():
         ax.set_title(TITLES[ds], fontsize=10)
         ax.set_xlabel("% of missing lines re-measured", fontsize=8)
         ax.grid(alpha=0.3)
-    axes[0][0].set_ylabel("NRMSE on remaining gaps", fontsize=8)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("NRMSE on remaining gaps", fontsize=8)
     axes[0][0].legend(fontsize=7)
     fig.suptitle("Uncertainty-guided rescanning (50% of lines skipped at start)", fontsize=11)
     fig.tight_layout()
