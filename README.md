@@ -28,3 +28,17 @@ python bench_fillers.py     # compares the classical fillers
 ## Credits
 - Challenge, data and scoring server: Aditya Raghavan and the Kalinin Group, University of Tennessee, Knoxville ([2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy)). `vendor/` holds the official files, MIT licensed.
 - Released under the MIT license.
+
+## Results (official scoring server)
+| Dataset | n | NRMSE | SSIM | CRPS | Calib. error | Coverage 90% | Unc.-error corr. |
+|---|---|---|---|---|---|---|---|
+| AFM height | 21 | 0.026 | 0.84 | 0.014 | 0.144 | 0.89 | 0.40 |
+| PFM amplitude | 21 | 0.060 | 0.67 | 0.033 | 0.102 | 0.88 | 0.32 |
+| AFM topography | 51 | 0.045 | 0.72 | 0.024 | 0.120 | 0.87 | 0.28 |
+| KPFM | 10 | 0.065 | 0.62 | 0.036 | 0.084 | 0.85 | 0.16 |
+| HAADF-STEM | 19 | 0.091 | 0.66 | 0.053 | 0.097 | 0.87 | 0.08 |
+
+Full write-up: [RESUMEN.md](RESUMEN.md). Rescan curves: `out/rescan_curves.png`.
+
+Reproduce: `python run_m3.py <dataset> --n 12 --check` (calibrate and score), then `python rescan.py` and `python plot_rescan.py`.
+Note: this repository was developed with the assistance of Claude (Anthropic).
